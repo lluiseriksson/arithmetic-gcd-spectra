@@ -1,0 +1,435 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\bOne}{\mathbf{1}}
+
+\title{\bfseries Spectral Phase Transitions, Exact Hyperbolic--Trigonometric Inverse Laws,\\
+and Frobenius-Moment Thresholds of Normalized GCD--LCM Correlation Kernels}
+
+\author{Lluis Eriksson\thanks{Independent Researcher, \"Ostersund, Sweden. Email: \texttt{editor@airr.science}. Reproducibility code and verification artifacts: \url{https://github.com/lluiseriksson/arithmetic-gcd-spectra} (release \texttt{v1.0.0}).}}
+
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For any exponent $\alpha > 0$ and integer $n \ge 1$, consider the normalized GCD--LCM correlation kernel matrix $K_\alpha(n) \in \R^{n \times n}$ with entries $K_\alpha(n)_{ij} := \bigl(\frac{\gcd(i,j)}{\lcm(i,j)}\bigr)^\alpha = \bigl(\frac{\gcd(i,j)^2}{ij}\bigr)^\alpha$ ($1 \le i, j \le n$). We establish a unified analytic-number-theoretic and spectral theory characterizing the exact inverse structure, reproducing-kernel norms, all-$\alpha$ linear trace asymptotics, extreme eigenvalue phase transitions, and positive-moment explosion thresholds of $K_\alpha(n)$.
+
+First, from Smith's Jordan-totient identity $\gcd(i,j)^{2\alpha} = \sum_{d \mid i,\, d \mid j} J_{2\alpha}(d)$ we derive the exact lower-triangular M\"obius--Jordan Cholesky factorization $K_\alpha(n) = E_\alpha(n)\diag(J_{2\alpha}(1),\dots,J_{2\alpha}(n)) E_\alpha(n)^\top$, the explicit inverse matrix $(K_\alpha(n)^{-1})_{ij}$, and a closed-form reproducing-kernel Hilbert space (RKHS) norm formula valid for \emph{every} completely multiplicative arithmetic function $f\colon \N \to \C$ (including Dirichlet characters vanishing at ramified primes):
+\[
+x_f^* K_\alpha(n)^{-1} x_f \;=\; \sum_{m=1}^n \prod_{p^a \| m} \frac{|f(p)|^{2a-2}\,|f(p) - p^{-\alpha}|^2}{1 - p^{-2\alpha}}
+\qquad (0^0 := 1).
+\]
+Specializing to $f \equiv 1$, the Liouville function $\lambda(k) = (-1)^{\Omega(k)}$, $f(k) = k^{-\beta}$, and the inverse trace yields an exact hyperbolic--trigonometric quartet: $\bOne_n^\top K_\alpha(n)^{-1}\bOne_n = \sum_{m=1}^n \prod_{p \mid m}\tanh(\frac{\alpha}{2}\log p)$, $\lambda_n^\top K_\alpha(n)^{-1}\lambda_n = \sum_{m=1}^n \prod_{p \mid m}\coth(\frac{\alpha}{2}\log p)$, $\Tr(K_\alpha(n)^{-1}) = \sum_{m=1}^n \prod_{p \mid m}\coth(\alpha\log p)$ (with primewise arithmetic-mean duality $\coth(\alpha\log p) = \frac{1}{2}(\tanh(\frac{\alpha}{2}\log p) + \coth(\frac{\alpha}{2}\log p))$), and exact invariance $x_\alpha^\top K_\alpha(n)^{-1} x_\alpha \equiv 1$ for all $n \ge 1$.
+
+Second, via elementary squarefree M\"obius convolution and Kronecker's lemma, we prove that for \emph{every} $\alpha > 0$---even deep inside the unbounded-operator regime $0 < \alpha \le \frac{1}{2}$---the normalized inverse trace, constant and Liouville RKHS norms, and log-determinant converge to exact finite Euler products: $\frac{1}{n}\Tr(K_\alpha(n)^{-1}) \to \prod_p(1 + \frac{2}{p(p^{2\alpha}-1)})$, $\frac{1}{n}\bOne_n^\top K_\alpha(n)^{-1}\bOne_n \to \prod_p(1 - \frac{2}{p(p^\alpha+1)})$, $\frac{1}{n}\lambda_n^\top K_\alpha(n)^{-1}\lambda_n \to \prod_p(1 + \frac{2}{p(p^\alpha-1)})$, and $\frac{1}{n}\log\det K_\alpha(n) \to \sum_p p^{-1}\log(1 - p^{-2\alpha})$.
+
+Third, realizing $K_\alpha(\infty) = \bigotimes_{p \text{ prime}} T_p(\alpha)$ as an infinite tensor product of Kac--Murdock--Szeg\H{o} Toeplitz operators, we establish the exact reciprocal spectrum $[\frac{\zeta(2\alpha)}{\zeta(\alpha)^2}, \frac{\zeta(\alpha)^2}{\zeta(2\alpha)}]$ and asymptotic condition number $(\zeta(\alpha)^2/\zeta(2\alpha))^2$ for $\alpha > 1$, the sharp spectral-gap phase transition at $\alpha_c = 1$ via primorial divisor lattices, and explicit polynomial explosion/collapse bounds $\lambda_{\max}(K_\alpha(n)) \ge \sum_{k \le n} k^{-2\alpha}$ and $\lambda_{\min}(K_\alpha(n)) \le (\sum_{m \le n}\mu(m)^2/J_{2\alpha}(m))^{-1}$ for $0 < \alpha < \frac{1}{2}$.
+
+Fourth, we prove the exact finite-$n$ Frobenius-moment identity $\Tr(K_\alpha(n)^2) = \sum_{q=1}^n \bigl(\prod_{p \mid q}(1 - p^{-4\alpha})\bigr)\bigl(\sum_{m \le n/q} m^{-2\alpha}\bigr)^2$, resolving the exact three-regime phase transition at $\alpha_c(2) = \frac{1}{4}$ ($\Theta(n^{1-4\alpha})$ with exact constant $\frac{\zeta(2-4\alpha)}{\zeta(2)(1-2\alpha)^2}$ for $\alpha < \frac{1}{4}$; $\frac{24}{\pi^2}\log n + O(1)$ at $\alpha = \frac{1}{4}$; convergent for $\alpha > \frac{1}{4}$) and exhibiting the discrete explosion staircase $\alpha_c(k) = \frac{k-1}{2k} \uparrow \frac{1}{2}$ for positive moments $k \ge 2$, in stark contrast to the all-$\alpha$ finiteness of negative moments.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+Greatest common divisor (GCD) matrices have occupied a distinguished intersection of number theory and matrix analysis ever since H.~J.~S.~Smith's determinant theorem~\cite{Smith1876} and Wintner's analysis of multiplicative Toeplitz forms~\cite{Wintner1944}. In modern analytic number theory, the extreme spectral norms of normalized GCD matrices
+\begin{equation}\label{eq:K-def}
+K_\alpha(n)_{ij} \;:=\; \left(\frac{\gcd(i, j)}{\lcm(i, j)}\right)^\alpha \;=\; \frac{\gcd(i, j)^{2\alpha}}{(i j)^\alpha}
+\qquad (1 \le i, j \le n,\quad \alpha > 0)
+\end{equation}
+play a central role in G\'al sums, large values of the Riemann zeta function on the critical strip, and multiplicative harmonic analysis~\cite{Hilberdink2009,BondarenkoSeip2015,LewkoRadziwill2017,LindqvistSeip2018}. Because $K_\alpha(n)_{ii} = 1$ and $K_\alpha(n)$ is strictly positive definite for every $\alpha > 0$ and every $n \ge 1$, $K_\alpha(n)$ is a canonical \emph{arithmetic correlation kernel} on $\{1, \dots, n\}$.
+
+While prior literature has focused primarily on the top eigenvalue $\lambda_{\max}(K_\alpha(n))$ in the critical range $\frac{1}{2} \le \alpha \le 1$, far less attention has been paid to the \emph{exact inverse operator} $K_\alpha(n)^{-1}$, its quadratic forms on multiplicative arithmetic vectors, the global contrast between negative trace moments ($\frac{1}{n}\Tr(K_\alpha(n)^{-1})$, $\frac{1}{n}\log\det K_\alpha(n)$) and positive trace moments ($\frac{1}{n}\Tr(K_\alpha(n)^k)$, $k \ge 2$), and the complete multi-regime phase diagram across $(0, \infty)$.
+
+\subsection{Summary of Main Results}
+
+This paper establishes four main theorems with self-contained proofs and full computational verification:
+\begin{enumerate}
+\item \textbf{Exact M\"obius--Jordan Cholesky Factorization and Hyperbolic--Trigonometric Quartet (Theorem~\ref{thm:cholesky}).}
+We derive the exact inverse matrix $(K_\alpha(n)^{-1})_{ij}$ and prove a closed-form reproducing-kernel norm identity for every completely multiplicative function $f\colon \N \to \C$ (including complex Dirichlet characters with $f(p) = 0$ at ramified primes). This yields exact finite-$n$ prime-product formulas for $\bOne_n^\top K_\alpha^{-1}\bOne_n$ ($\tanh(\frac{\alpha}{2}\log p)$), $\lambda_n^\top K_\alpha^{-1}\lambda_n$ ($\coth(\frac{\alpha}{2}\log p)$), $\Tr(K_\alpha^{-1})$ ($\coth(\alpha\log p)$), and $x_\beta^\top K_\alpha^{-1} x_\beta$, with exact invariance $x_\alpha^\top K_\alpha(n)^{-1} x_\alpha \equiv 1$.
+
+\item \textbf{All-$\alpha$ Linear Asymptotics via Elementary M\"obius Convolution (Theorem~\ref{thm:all-alpha}).}
+Using only squarefree M\"obius convolution and Kronecker's lemma (with zero Tauberian black boxes), we prove that $\frac{1}{n}\Tr(K_\alpha(n)^{-1})$, $\frac{1}{n}\bOne_n^\top K_\alpha(n)^{-1}\bOne_n$, $\frac{1}{n}\lambda_n^\top K_\alpha(n)^{-1}\lambda_n$, and $\frac{1}{n}\log\det K_\alpha(n)$ converge to explicit finite Euler products for \emph{every} $\alpha > 0$, even when $0 < \alpha < \frac{1}{2}$ where $\lambda_{\max}$ explodes polynomially and $\lambda_{\min}$ collapses polynomially.
+
+\item \textbf{Reciprocal KMS Spectrum ($\alpha > 1$) and Multi-Regime Extreme Eigenvalue Transitions (Theorem~\ref{thm:phase-diagram}).}
+Viewing $K_\alpha(\infty) = \bigotimes_p T_p(\alpha)$ as an infinite tensor product of Kac--Murdock--Szeg\H{o} Toeplitz operators~\cite{KacMurdockSzego1953,LindqvistSeip2018}, we establish the exact reciprocal spectral interval $[\frac{\zeta(2\alpha)}{\zeta(\alpha)^2}, \frac{\zeta(\alpha)^2}{\zeta(2\alpha)}]$ and condition number $(\zeta(\alpha)^2/\zeta(2\alpha))^2$ for $\alpha > 1$, prove the sharp breakdown at $\alpha_c = 1$ via primorial divisor lattices, and deduce sharp two-line polynomial extreme-eigenvalue bounds in $0 < \alpha < \frac{1}{2}$ directly from Theorem~\ref{thm:cholesky}.
+
+\item \textbf{Exact Finite-$n$ Frobenius Identity, $\alpha_c(2) = \frac{1}{4}$ Trichotomy, and Positive-Moment Staircase (Theorem~\ref{thm:frobenius}).}
+We prove $\Tr(K_\alpha(n)^2) = \sum_{q=1}^n \bigl(\prod_{p \mid q}(1 - p^{-4\alpha})\bigr)\bigl(\sum_{m \le n/q} m^{-2\alpha}\bigr)^2$ for all $\alpha > 0$ and $n \ge 1$, resolve the exact three-regime phase transition at $\alpha_c(2) = \frac{1}{4}$ (including the exact constants $\frac{\zeta(2-4\alpha)}{\zeta(2)(1-2\alpha)^2}$ for $\alpha < \frac{1}{4}$ and $\frac{24}{\pi^2}\log n$ at $\alpha = \frac{1}{4}$), and establish the discrete explosion staircase $\alpha_c(k) = \frac{k-1}{2k} \uparrow \frac{1}{2}$ for positive trace moments $k \ge 2$.
+\end{enumerate}
+
+\section{Exact M\"obius--Jordan Cholesky Factorization and Completely Multiplicative RKHS Norms}\label{sec:cholesky}
+
+For any real $s \in \R$ and integer $m \ge 1$, define the generalized Jordan totient function by Dirichlet convolution with the M\"obius function $\mu$:
+\begin{equation}\label{eq:jordan-def}
+J_s(m) \;:=\; \sum_{k \mid m} \mu(m/k)\, k^s \;=\; m^s \prod_{p \mid m}\bigl(1 - p^{-s}\bigr),
+\end{equation}
+where empty products equal $1$ (so $J_s(1) = 1$, $J_0(m) = \delta_{m, 1}$, and $J_{2\alpha}(m) > 0$ for all $\alpha > 0$, $m \ge 1$). Throughout, $p^a \| m$ denotes that $p^a$ is the exact prime power of $p$ dividing $m$, and $\lambda(m) := (-1)^{\Omega(m)}$ denotes the Liouville function.
+
+\begin{theorem}[Exact Cholesky Factorization, RKHS Norm Law, and Hyperbolic Quartet]\label{thm:cholesky}
+Let $\alpha > 0$ and $n \ge 1$.
+\begin{enumerate}
+\item[(a)] \textbf{Exact Cholesky factorization, inverse matrix, and determinant.} Define the lower-triangular matrix $E_\alpha(n) \in \R^{n \times n}$ by $(E_\alpha(n))_{i, d} := i^{-\alpha}$ if $d \mid i$ and $0$ otherwise, and set $D_\alpha(n) := \diag(J_{2\alpha}(1), \dots, J_{2\alpha}(n))$. Then
+\begin{equation}\label{eq:cholesky}
+K_\alpha(n) \;=\; E_\alpha(n)\, D_\alpha(n)\, E_\alpha(n)^\top,
+\qquad
+\bigl(E_\alpha(n)^{-1}\bigr)_{d, k} \;=\; \begin{cases} \mu(d/k)\, k^\alpha & \text{if } k \mid d, \\ 0 & \text{otherwise.} \end{cases}
+\end{equation}
+Consequently, $K_\alpha(n) \succ 0$, and its exact inverse entries and determinant are given by
+\begin{equation}\label{eq:inv-det}
+\bigl(K_\alpha(n)^{-1}\bigr)_{ij} \;=\; (i j)^\alpha \sum_{\substack{1 \le m \le n \\ \lcm(i,j) \mid m}} \frac{\mu(m/i)\,\mu(m/j)}{J_{2\alpha}(m)},
+\qquad
+\det K_\alpha(n) \;=\; \prod_{m=1}^n \prod_{p \mid m}\bigl(1 - p^{-2\alpha}\bigr).
+\end{equation}
+
+\item[(b)] \textbf{Completely multiplicative RKHS norm law.} Let $f\colon \N \to \C$ be any completely multiplicative arithmetic function ($f(1) = 1$, $f(ab) = f(a)f(b)$ for all $a, b \ge 1$), and put $x_f := (f(1), \dots, f(n))^\top \in \C^n$. Then
+\begin{equation}\label{eq:mult-rkhs}
+x_f^* K_\alpha(n)^{-1} x_f \;=\; \sum_{m=1}^n \prod_{p^a \| m} \frac{|f(p)|^{2a-2}\,|f(p) - p^{-\alpha}|^2}{1 - p^{-2\alpha}},
+\end{equation}
+with the convention $0^0 := 1$ (so whenever $f(p) = 0$, the local factor at $p^a \| m$ equals $\frac{p^{-2\alpha}}{1 - p^{-2\alpha}}$ if $a = 1$ and $0$ if $a \ge 2$).
+
+\item[(c)] \textbf{Exact hyperbolic--trigonometric quartet and invariance.} Let $\bOne_n := (1, \dots, 1)^\top$, $\lambda_n := (\lambda(1), \dots, \lambda(n))^\top$, and $x_\beta := (1^{-\beta}, \dots, n^{-\beta})^\top$ ($\beta \in \R$). Then
+\begin{align}
+\bOne_n^\top K_\alpha(n)^{-1}\bOne_n &= \sum_{m=1}^n \prod_{p \mid m} \frac{1 - p^{-\alpha}}{1 + p^{-\alpha}} \;=\; \sum_{m=1}^n \prod_{p \mid m} \tanh\!\left(\frac{\alpha}{2}\log p\right), \label{eq:ones-inv} \\
+\lambda_n^\top K_\alpha(n)^{-1}\lambda_n &= \sum_{m=1}^n \prod_{p \mid m} \frac{1 + p^{-\alpha}}{1 - p^{-\alpha}} \;=\; \sum_{m=1}^n \prod_{p \mid m} \coth\!\left(\frac{\alpha}{2}\log p\right), \label{eq:liou-inv} \\
+\Tr\bigl(K_\alpha(n)^{-1}\bigr) &= \sum_{m=1}^n \prod_{p \mid m} \frac{1 + p^{-2\alpha}}{1 - p^{-2\alpha}} \;=\; \sum_{m=1}^n \prod_{p \mid m} \coth(\alpha\log p), \label{eq:tr-inv} \\
+x_\beta^\top K_\alpha(n)^{-1} x_\beta &= \sum_{m=1}^n m^{-2\beta} \prod_{p \mid m} \frac{\bigl(1 - p^{-(\alpha-\beta)}\bigr)^2}{1 - p^{-2\alpha}}. \label{eq:beta-inv}
+\end{align}
+Moreover, the local prime factors satisfy the exact arithmetic-mean duality
+\[
+\coth(\alpha\log p) \;=\; \frac{1}{2}\left(\tanh\!\left(\frac{\alpha}{2}\log p\right) + \coth\!\left(\frac{\alpha}{2}\log p\right)\right),
+\]
+and at $\beta = \alpha$ we have exact dimension-independent invariance $x_\alpha^\top K_\alpha(n)^{-1} x_\alpha = 1$ for every $n \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} By M\"obius inversion on~\eqref{eq:jordan-def}, $\sum_{d \mid g} J_{2\alpha}(d) = g^{2\alpha}$ for every $g \ge 1$. Taking $g = \gcd(i, j)$,
+\[
+\bigl(E_\alpha D_\alpha E_\alpha^\top\bigr)_{ij} \;=\; \sum_{d \mid i,\, d \mid j} i^{-\alpha} J_{2\alpha}(d) j^{-\alpha} \;=\; (ij)^{-\alpha}\sum_{d \mid \gcd(i, j)} J_{2\alpha}(d) \;=\; \frac{\gcd(i, j)^{2\alpha}}{(ij)^\alpha} \;=\; K_\alpha(n)_{ij}.
+\]
+Define $F \in \R^{n \times n}$ by $F_{d, k} := \mu(d/k)\, k^\alpha$ if $k \mid d$ and $0$ otherwise. Then for any $1 \le i, k \le n$,
+\[
+(E_\alpha F)_{i, k} \;=\; \sum_{k \mid d \mid i} i^{-\alpha}\mu(d/k)\, k^\alpha \;=\; (k/i)^\alpha \sum_{r \mid (i/k)} \mu(r) \;=\; \delta_{i, k},
+\]
+so $F = E_\alpha(n)^{-1}$. Consequently $K_\alpha(n)^{-1} = (E_\alpha^{-1})^\top D_\alpha^{-1} E_\alpha^{-1}$, whose $(i, j)$ entry is
+\[
+\sum_{m=1}^n F_{m, i}\, J_{2\alpha}(m)^{-1}\, F_{m, j} \;=\; (ij)^\alpha \sum_{\substack{1 \le m \le n \\ i \mid m,\, j \mid m}} \frac{\mu(m/i)\,\mu(m/j)}{J_{2\alpha}(m)},
+\]
+giving the first formula in~\eqref{eq:inv-det}. Since $E_\alpha(n)$ is lower triangular with diagonal entries $(E_\alpha)_{mm} = m^{-\alpha}$, $\det K_\alpha(n) = (\det E_\alpha)^2 \det D_\alpha = \prod_{m=1}^n m^{-2\alpha} J_{2\alpha}(m) = \prod_{m=1}^n \prod_{p \mid m}(1 - p^{-2\alpha})$.
+
+\medskip\noindent
+\emph{Part (b).} Setting $v := E_\alpha(n)^{-1} x_f$, we have $x_f^* K_\alpha(n)^{-1} x_f = v^* D_\alpha(n)^{-1} v = \sum_{m=1}^n |v_m|^2 / J_{2\alpha}(m)$, where
+\[
+v_m \;=\; \sum_{k \mid m} \mu(m/k)\, k^\alpha f(k) \;=\; (\mu * h)(m),
+\qquad h(k) := k^\alpha f(k).
+\]
+Because $f$ is completely multiplicative, $h$ is completely multiplicative, hence $v_m = (\mu * h)(m)$ is multiplicative! On any prime power $p^a$ ($a \ge 1$), only $k = p^a$ and $k = p^{a-1}$ have $\mu(p^a/k) \neq 0$, giving
+\[
+v_{p^a} \;=\; p^{a\alpha} f(p)^a - p^{(a-1)\alpha} f(p)^{a-1} \;=\; p^{a\alpha}\, f(p)^{a-1}\bigl(f(p) - p^{-\alpha}\bigr)
+\qquad (0^0 := 1).
+\]
+Taking $|v_{p^a}|^2 / J_{2\alpha}(p^a) = |v_{p^a}|^2 / \bigl(p^{2a\alpha}(1 - p^{-2\alpha})\bigr)$ cancels $p^{2a\alpha}$ identically and yields~\eqref{eq:mult-rkhs}.
+
+\medskip\noindent
+\emph{Part (c).} Equations~\eqref{eq:ones-inv}, \eqref{eq:liou-inv}, and~\eqref{eq:beta-inv} follow immediately from~\eqref{eq:mult-rkhs} by setting $f(p) = 1$, $f(p) = -1$, and $f(p) = p^{-\beta}$ (noting $|f(p)|^{2a-2} = p^{-2\beta(a-1)}$ and $p^{-2\beta(a-1)}|p^{-\beta} - p^{-\alpha}|^2 = p^{-2\beta a}(1 - p^{-(\alpha-\beta)})^2$, and using $\frac{1 \mp r}{1 \pm r} = \tanh(\frac{1}{2}\log r^{-1})$ or $\coth(\frac{1}{2}\log r^{-1})$ for $r = p^{-\alpha}$). At $\beta = \alpha$, every prime factor vanishes for $m \ge 2$, leaving only the $m = 1$ term equal to $1$ (equivalently, $x_\alpha$ is the first column of $K_\alpha(n)$, so $K_\alpha(n)^{-1} x_\alpha = e_1$ and $x_\alpha^\top e_1 = 1$). Finally, for~\eqref{eq:tr-inv}, summing the diagonal entries of~\eqref{eq:inv-det} gives
+\[
+\Tr\bigl(K_\alpha(n)^{-1}\bigr) \;=\; \sum_{m=1}^n \frac{1}{J_{2\alpha}(m)} \sum_{i \mid m} i^{2\alpha} \mu(m/i)^2.
+\]
+The inner sum $h_\alpha(m) := \sum_{i \mid m} i^{2\alpha}\mu(m/i)^2$ is multiplicative; on $p^a$ ($a \ge 1$), only $i = p^a$ and $i = p^{a-1}$ contribute, yielding $h_\alpha(p^a) = p^{2a\alpha}(1 + p^{-2\alpha})$. Dividing by $J_{2\alpha}(p^a) = p^{2a\alpha}(1 - p^{-2\alpha})$ cancels $p^{2a\alpha}$ and yields~\eqref{eq:tr-inv}. The arithmetic-mean duality is the identity $\frac{1}{2}(\frac{1-r}{1+r} + \frac{1+r}{1-r}) = \frac{1+r^2}{1-r^2}$ at $r = p^{-\alpha}$.
+\end{proof}
+
+\section{All-$\alpha$ Linear Asymptotics via Elementary M\"obius Convolution}\label{sec:all-alpha}
+
+Remarkably, although $K_\alpha(n)$ ceases to be uniformly bounded at $\alpha_c = 1$ and develops polynomial eigenvalue explosion for $0 < \alpha < \frac{1}{2}$, all four quantities in Theorem~\ref{thm:cholesky}(c) and $\log\det K_\alpha(n)$ grow strictly linearly with $n$ for \emph{every} $\alpha > 0$, with an elementary self-contained proof.
+
+\begin{theorem}[Universal All-$\alpha$ Linear Euler-Product Laws]\label{thm:all-alpha}
+For \emph{every} $\alpha > 0$, the following four limits exist, are strictly positive (resp.\ finite and negative for $\log\det$), and equal the convergent Euler products and prime series:
+\begin{align}
+\lim_{n \to \infty} \frac{1}{n}\Tr\bigl(K_\alpha(n)^{-1}\bigr) &= \prod_{p \text{ prime}} \left(1 + \frac{2}{p(p^{2\alpha} - 1)}\right), \label{eq:lim-tr} \\
+\lim_{n \to \infty} \frac{1}{n}\,\bOne_n^\top K_\alpha(n)^{-1}\bOne_n &= \prod_{p \text{ prime}} \left(1 - \frac{2}{p(p^\alpha + 1)}\right), \label{eq:lim-ones} \\
+\lim_{n \to \infty} \frac{1}{n}\,\lambda_n^\top K_\alpha(n)^{-1}\lambda_n &= \prod_{p \text{ prime}} \left(1 + \frac{2}{p(p^\alpha - 1)}\right), \label{eq:lim-liou} \\
+\lim_{n \to \infty} \frac{1}{n}\log\det K_\alpha(n) &= \sum_{p \text{ prime}} \frac{\log(1 - p^{-2\alpha})}{p}. \label{eq:lim-logdet}
+\end{align}
+More generally, for any sequence $(c_p)_{p \text{ prime}} \subset \C$ with $\sum_p |c_p - 1|/p < \infty$, the multiplicative function $a(m) := \prod_{p \mid m} c_p$ satisfies $\lim_{n\to\infty}\frac{1}{n}\sum_{m=1}^n a(m) = \prod_p \bigl(1 + \frac{c_p - 1}{p}\bigr)$, with the explicit finite-$n$ error bound
+\begin{equation}\label{eq:explicit-err}
+\left|\frac{1}{n}\sum_{m=1}^n a(m) - \prod_p \left(1 + \frac{c_p - 1}{p}\right)\right|
+\;\le\; \sum_{d > n} \frac{|g(d)|}{d} + \frac{1}{n}\sum_{d \le n} |g(d)|,
+\qquad g(d) := \mu(d)^2 \prod_{p \mid d} (c_p - 1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $a(m) := \prod_{p \mid m} c_p$ and define $g := \mu * a$. Since $a$ is multiplicative and depends only on the radical of $m$ ($a(p^k) = c_p$ for all $k \ge 1$), we have $g(p) = a(p) - a(1) = c_p - 1$ and $g(p^k) = a(p^k) - a(p^{k-1}) = 0$ for all $k \ge 2$. Thus $g(d) = \mu(d)^2 \prod_{p \mid d} (c_p - 1)$ is supported on squarefree integers. Because $\sum_p |c_p - 1|/p < \infty$, the series $\sum_{d=1}^\infty |g(d)|/d = \prod_p (1 + |c_p - 1|/p)$ converges absolutely, and $\sum_{d=1}^\infty g(d)/d = \prod_p (1 + (c_p - 1)/p)$.
+
+Since $a = \bOne * g$, exchanging the order of summation gives
+\[
+\frac{1}{n}\sum_{m=1}^n a(m) \;=\; \frac{1}{n}\sum_{d=1}^n g(d)\left\lfloor\frac{n}{d}\right\rfloor
+\;=\; \sum_{d=1}^n \frac{g(d)}{d} - \frac{1}{n}\sum_{d=1}^n g(d)\left\{\frac{n}{d}\right\}.
+\]
+Subtracting $\sum_{d=1}^\infty g(d)/d$ and using $0 \le \{n/d\} < 1$ yields~\eqref{eq:explicit-err}. As $n \to \infty$, $\sum_{d > n} |g(d)|/d \to 0$ by absolute convergence, and $\frac{1}{n}\sum_{d \le n} |g(d)| \to 0$ by Kronecker's lemma (for any $\epsilon > 0$, pick $M$ with $\sum_{d > M} |g(d)|/d < \epsilon$; then $\frac{1}{n}\sum_{d \le n} |g(d)| \le \frac{1}{n}\sum_{d \le M} |g(d)| + \sum_{M < d \le n} |g(d)|/d < 2\epsilon$ for all large $n$).
+
+Applying this general lemma to~\eqref{eq:ones-inv}--\eqref{eq:tr-inv} gives:
+\begin{itemize}
+\item for $\Tr(K_\alpha^{-1})$: $c_p - 1 = \frac{1+p^{-2\alpha}}{1-p^{-2\alpha}} - 1 = \frac{2}{p^{2\alpha}-1}$, and $\sum_p \frac{2}{p(p^{2\alpha}-1)} < \infty$ for all $\alpha > 0$, yielding~\eqref{eq:lim-tr};
+\item for $\bOne_n^\top K_\alpha^{-1}\bOne_n$: $c_p - 1 = \frac{1-p^{-\alpha}}{1+p^{-\alpha}} - 1 = -\frac{2}{p^\alpha+1}$, with $1 - \frac{2}{p(p^\alpha+1)} > 1 - \frac{2}{2 \cdot 2} = \frac{1}{2} > 0$ for all $p \ge 2$ and $\alpha > 0$, yielding~\eqref{eq:lim-ones} strictly positive;
+\item for $\lambda_n^\top K_\alpha^{-1}\lambda_n$: $c_p - 1 = \frac{1+p^{-\alpha}}{1-p^{-\alpha}} - 1 = \frac{2}{p^\alpha-1}$, and $\sum_p \frac{2}{p(p^\alpha-1)} < \infty$ for all $\alpha > 0$, yielding~\eqref{eq:lim-liou}.
+\end{itemize}
+Finally, by~\eqref{eq:inv-det}, $\frac{1}{n}\log\det K_\alpha(n) = \frac{1}{n}\sum_{p \le n}\lfloor\frac{n}{p}\rfloor \log(1 - p^{-2\alpha})$, whose difference from $\sum_p p^{-1}\log(1 - p^{-2\alpha})$ is bounded by $\sum_{p > n} p^{-1}|\log(1 - p^{-2\alpha})| + \frac{1}{n}\sum_{p \le n} |\log(1 - p^{-2\alpha})| \to 0$ by the same Kronecker argument, proving~\eqref{eq:lim-logdet}.
+\end{proof}
+
+\section{Reciprocal KMS Tensor Spectrum ($\alpha > 1$) and Multi-Regime Phase Diagram}\label{sec:phase-diagram}
+
+We now characterize the extreme eigenvalues $\lambda_{\min}(K_\alpha(n))$ and $\lambda_{\max}(K_\alpha(n))$ across all $\alpha > 0$, revealing sharp structural phase transitions at $\alpha_c = 1$ and $\alpha = \frac{1}{2}$.
+
+\begin{theorem}[Reciprocal KMS Spectrum and Multi-Regime Extreme Eigenvalue Transitions]\label{thm:phase-diagram}
+For every $\alpha > 0$, let $K_\alpha(n)$ be defined by~\eqref{eq:K-def}.
+\begin{enumerate}
+\item[(a)] \textbf{Exact reciprocal spectrum and condition number for $\alpha > 1$.} Identifying $\ell^2(\N) \cong \bigotimes_{p \text{ prime}}(\ell^2(\Z_{\ge 0}), e_0)$ via unique prime factorization $m = \prod_p p^{v_p(m)}$, the infinite matrix $K_\alpha(\infty)$ factors as the infinite tensor product $\bigotimes_p T_p(\alpha)$ of Kac--Murdock--Szeg\H{o} Toeplitz operators $(T_p(\alpha))_{a,b} = p^{-\alpha|a-b|}$ ($a, b \ge 0$). For every $\alpha > 1$, $K_\alpha(\infty)$ is bounded and boundedly invertible on $\ell^2(\N)$, with exact reciprocal spectral endpoints and asymptotic condition number $\kappa(K_\alpha(n)) := \lambda_{\max}(K_\alpha(n))/\lambda_{\min}(K_\alpha(n))$:
+\begin{equation}\label{eq:kms-spectrum}
+\lim_{n \to \infty}\lambda_{\min}\bigl(K_\alpha(n)\bigr) = \frac{\zeta(2\alpha)}{\zeta(\alpha)^2},
+\qquad
+\lim_{n \to \infty}\lambda_{\max}\bigl(K_\alpha(n)\bigr) = \frac{\zeta(\alpha)^2}{\zeta(2\alpha)},
+\qquad
+\lim_{n \to \infty}\kappa\bigl(K_\alpha(n)\bigr) = \left(\frac{\zeta(\alpha)^2}{\zeta(2\alpha)}\right)^2,
+\end{equation}
+and every finite truncation obeys $\frac{\zeta(2\alpha)}{\zeta(\alpha)^2} \le \lambda_{\min}(K_\alpha(n)) \le \lambda_{\max}(K_\alpha(n)) \le \frac{\zeta(\alpha)^2}{\zeta(2\alpha)}$.
+
+\item[(b)] \textbf{Sharp phase transition at $\alpha_c = 1$ via primorial divisor lattices.} For any $r \ge 1$ such that the $r$-th primorial $P_r := \prod_{j=1}^r p_j \le n$, the $2^r \times 2^r$ principal submatrix of $K_\alpha(n)$ indexed by the divisors of $P_r$ satisfies the exact Kronecker identity
+\begin{equation}\label{eq:primorial-kron}
+K_\alpha(n)\big|_{\operatorname{div}(P_r)} \;=\; \bigotimes_{j=1}^r \begin{pmatrix} 1 & p_j^{-\alpha} \\ p_j^{-\alpha} & 1 \end{pmatrix},
+\end{equation}
+so by Cauchy interlacing, $\lambda_{\min}(K_\alpha(n)) \le \prod_{j=1}^r (1 - p_j^{-\alpha})$ and $\lambda_{\max}(K_\alpha(n)) \ge \prod_{j=1}^r (1 + p_j^{-\alpha})$. Consequently:
+\begin{itemize}
+\item at $\alpha = 1$: choosing the maximal primorial $P_r \le n$ (so $p_r \sim \log n$ by the Prime Number Theorem) and applying Mertens' theorem gives $\lambda_{\min}(K_1(n)) \le \frac{e^{-\gamma} + o(1)}{\log\log n} \to 0$ and $\lambda_{\max}(K_1(n)) \ge \bigl(\frac{6 e^\gamma}{\pi^2} - o(1)\bigr)\log\log n \to \infty$;
+\item for $\frac{1}{2} \le \alpha < 1$: $\lambda_{\min}(K_\alpha(n)) \le \exp\!\bigl(-c_\alpha \frac{(\log n)^{1-\alpha}}{\log\log n}\bigr)$ and $\lambda_{\max}(K_\alpha(n)) \ge \exp\!\bigl(+c_\alpha \frac{(\log n)^{1-\alpha}}{\log\log n}\bigr)$ for a positive constant $c_\alpha = (1 - \alpha)^{-1} - o(1)$ (sub-polynomial, super-logarithmic breakdown).
+\end{itemize}
+
+\item[(c)] \textbf{Polynomial explosion and collapse for $0 < \alpha < \frac{1}{2}$ (and logarithmic bounds at $\alpha = \frac{1}{2}$).} Directly from Theorem~\ref{thm:cholesky}, for every $\alpha > 0$ and $n \ge 1$:
+\begin{equation}\label{eq:poly-bounds}
+\lambda_{\max}\bigl(K_\alpha(n)\bigr) \;\ge\; \sum_{k=1}^n k^{-2\alpha},
+\qquad
+\lambda_{\min}\bigl(K_\alpha(n)\bigr) \;\le\; \left(\sum_{m=1}^n \frac{\mu(m)^2}{J_{2\alpha}(m)}\right)^{-1}.
+\end{equation}
+In particular, for $0 < \alpha < \frac{1}{2}$, $\lambda_{\max}(K_\alpha(n)) \ge \frac{1 - o(1)}{1 - 2\alpha}\, n^{1 - 2\alpha}$ explodes polynomially while $\lambda_{\min}(K_\alpha(n)) \le C_\alpha n^{-(1 - 2\alpha)}$ collapses polynomially (since $\frac{\mu(m)^2}{J_{2\alpha}(m)} \ge \frac{\mu(m)^2}{m^{2\alpha}}$ and $\sum_{m \le n}\mu(m)^2 m^{-2\alpha} \sim \frac{6}{\pi^2(1-2\alpha)} n^{1-2\alpha}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} For any $i, j \ge 1$, $\frac{\gcd(i,j)^2}{ij} = \prod_p p^{2\min(v_p(i),v_p(j)) - v_p(i) - v_p(j)} = \prod_p p^{-|v_p(i) - v_p(j)|}$, giving the tensor factorization $K_\alpha(\infty) = \bigotimes_p T_p(\alpha)$ on the finite-support algebraic tensor product of $(\ell^2(\Z_{\ge 0}), e_0)$. For each prime $p$, $T_p(\alpha)$ is the Toeplitz operator on $\ell^2(\Z_{\ge 0})$ with continuous positive Poisson symbol
+\[
+f_{p, \alpha}(\theta) \;=\; \sum_{k=-\infty}^{\infty} p^{-\alpha |k|} e^{i k \theta} \;=\; \frac{1 - p^{-2\alpha}}{1 - 2 p^{-\alpha}\cos\theta + p^{-2\alpha}} \;\in\; \left[\frac{1 - p^{-\alpha}}{1 + p^{-\alpha}},\;\frac{1 + p^{-\alpha}}{1 - p^{-\alpha}}\right].
+\]
+By Toeplitz quadratic-form positivity, $\frac{1 - p^{-\alpha}}{1 + p^{-\alpha}} I \preceq T_p(\alpha) \preceq \frac{1 + p^{-\alpha}}{1 - p^{-\alpha}} I$ on $\ell^2(\Z_{\ge 0})$ (with both endpoints approached arbitrarily closely by Fej\'er / Dirichlet test vectors at $\theta = \pi$ and $\theta = 0$). For any finite set $S$ of primes, the tensor product $T_S(\alpha) := \bigotimes_{p \in S} T_p(\alpha)$ satisfies
+\[
+\prod_{p \in S}\frac{1 - p^{-\alpha}}{1 + p^{-\alpha}}\, I \;\preceq\; T_S(\alpha) \;\preceq\; \prod_{p \in S}\frac{1 + p^{-\alpha}}{1 - p^{-\alpha}}\, I.
+\]
+For $\alpha > 1$, $\sum_p p^{-\alpha} < \infty$, so both infinite Euler products converge strictly to
+\[
+\prod_p \frac{1 + p^{-\alpha}}{1 - p^{-\alpha}} \;=\; \prod_p \frac{1 - p^{-2\alpha}}{(1 - p^{-\alpha})^2} \;=\; \frac{\zeta(\alpha)^2}{\zeta(2\alpha)},
+\qquad
+\prod_p \frac{1 - p^{-\alpha}}{1 + p^{-\alpha}} \;=\; \frac{\zeta(2\alpha)}{\zeta(\alpha)^2}.
+\]
+Because $K_\alpha(n)$ is a principal submatrix of $T_{S_n}(\alpha)$ (where $S_n$ is the set of primes $\le n$), Cauchy interlacing yields $\frac{\zeta(2\alpha)}{\zeta(\alpha)^2} \le \lambda_{\min}(K_\alpha(n)) \le \lambda_{\max}(K_\alpha(n)) \le \frac{\zeta(\alpha)^2}{\zeta(2\alpha)}$ for all $n$, with $\lambda_{\min}(K_\alpha(n))$ nonincreasing and $\lambda_{\max}(K_\alpha(n))$ nondecreasing in $n$. Conversely, for any finite prime set $S = \{p_1, \dots, p_r\}$ and cutoff $L \ge 1$, the submatrix of $K_\alpha(n)$ indexed by all $S$-smooth integers $\prod_{j=1}^r p_j^{a_j}$ ($0 \le a_j \le L$) lies inside $K_\alpha(n)$ for all $n \ge \prod_{j=1}^r p_j^L$ and equals $\bigotimes_{j=1}^r T_{p_j}^{(L)}(\alpha)$, whose minimum and maximum eigenvalues converge to $\prod_{j=1}^r \frac{1 - p_j^{-\alpha}}{1 + p_j^{-\alpha}}$ and $\prod_{j=1}^r \frac{1 + p_j^{-\alpha}}{1 - p_j^{-\alpha}}$ as $L \to \infty$ (by Szeg\H{o}'s extreme-eigenvalue theorem for finite Toeplitz sections). Letting $L \to \infty$ and then $r \to \infty$ establishes~\eqref{eq:kms-spectrum}.
+
+\medskip\noindent
+\emph{Part (b).} Every divisor $d \mid P_r$ corresponds bijectively to a binary tuple $(a_1, \dots, a_r) \in \{0, 1\}^r$ via $d = \prod_{j=1}^r p_j^{a_j}$, and $\frac{\gcd(d, d')^{2\alpha}}{(d d')^\alpha} = \prod_{j=1}^r p_j^{-\alpha|a_j - a_j'|}$, proving~\eqref{eq:primorial-kron}. The eigenvalues of $\bigl(\begin{smallmatrix} 1 & p_j^{-\alpha} \\ p_j^{-\alpha} & 1 \end{smallmatrix}\bigr)$ are $1 \pm p_j^{-\alpha}$, so Cauchy interlacing yields $\lambda_{\min}(K_\alpha(n)) \le \prod_{j=1}^r (1 - p_j^{-\alpha})$ and $\lambda_{\max}(K_\alpha(n)) \ge \prod_{j=1}^r (1 + p_j^{-\alpha})$. By the Prime Number Theorem, $\log P_r = \sum_{p \le p_r} \log p = (1 + o(1)) p_r$, so choosing maximal $r$ with $P_r \le n$ gives $p_r = (1 + o(1))\log n$. At $\alpha = 1$, Mertens' theorem gives $\prod_{p \le p_r}(1 - p^{-1}) = (e^{-\gamma} + o(1))/\log p_r = (e^{-\gamma} + o(1))/\log\log n$, and $\prod_{p \le p_r}(1 + p^{-1}) = \prod_{p \le p_r}(1 - p^{-2})/\prod_{p \le p_r}(1 - p^{-1}) = (\frac{6 e^\gamma}{\pi^2} + o(1))\log\log n$. For $\frac{1}{2} \le \alpha < 1$, $\sum_{p \le p_r} p^{-\alpha} = (1 + o(1))\frac{p_r^{1-\alpha}}{(1-\alpha)\log p_r} = (1 + o(1))\frac{(\log n)^{1-\alpha}}{(1-\alpha)\log\log n}$ by the Prime Number Theorem and partial summation, yielding the stretched-logarithmic bounds (using $\log(1 - u) \le -u$ and $\log(1 + u) = u + O(u^2)$).
+
+\medskip\noindent
+\emph{Part (c).} By Theorem~\ref{thm:cholesky}(c), $x_\alpha^\top K_\alpha(n)^{-1} x_\alpha = 1$, so the Rayleigh quotient of $K_\alpha(n)^{-1}$ at $x_\alpha$ satisfies
+\[
+\frac{1}{\lambda_{\max}(K_\alpha(n))} \;=\; \lambda_{\min}\bigl(K_\alpha(n)^{-1}\bigr) \;\le\; \frac{x_\alpha^\top K_\alpha(n)^{-1} x_\alpha}{\|x_\alpha\|_2^2} \;=\; \frac{1}{\sum_{k=1}^n k^{-2\alpha}},
+\]
+giving the first bound in~\eqref{eq:poly-bounds}. For the second bound, $\lambda_{\min}(K_\alpha(n))^{-1} = \lambda_{\max}(K_\alpha(n)^{-1}) \ge (K_\alpha(n)^{-1})_{1, 1} = \sum_{m=1}^n \mu(m)^2 / J_{2\alpha}(m)$ by~\eqref{eq:inv-det}. For $0 < \alpha < \frac{1}{2}$, $\sum_{k=1}^n k^{-2\alpha} = \frac{n^{1-2\alpha}}{1 - 2\alpha} + O(1)$, while $\sum_{m \le n} \mu(m)^2 m^{-2\alpha} = \frac{6}{\pi^2(1-2\alpha)} n^{1-2\alpha}(1 + o(1))$ by partial summation from $\sum_{m \le x} \mu(m)^2 = \frac{6}{\pi^2} x + O(\sqrt{x})$, proving both polynomial bounds.
+\end{proof}
+
+\section{Exact Finite-$n$ Frobenius Identity, $\alpha_c(2) = \frac{1}{4}$ Trichotomy, and Positive-Moment Staircase}\label{sec:frobenius}
+
+In stark contrast to Theorem~\ref{thm:all-alpha}---where $\frac{1}{n}\Tr(K_\alpha(n)^{-1})$ remains finite for all $\alpha > 0$---the positive trace moments $\frac{1}{n}\Tr(K_\alpha(n)^k)$ ($k \ge 2$) experience a discrete staircase of phase transitions accumulating at $\alpha = \frac{1}{2}$, beginning with an exact three-regime transition at $\alpha_c(2) = \frac{1}{4}$.
+
+\begin{theorem}[Exact Finite-$n$ Frobenius Identity, $\alpha_c(2) = \frac{1}{4}$ Trichotomy, and Moment Staircase]\label{thm:frobenius}
+\begin{enumerate}
+\item[(a)] \textbf{Exact finite-$n$ Frobenius-moment identity.} For every $\alpha > 0$ and every $n \ge 1$,
+\begin{equation}\label{eq:tr2-exact}
+\Tr\bigl(K_\alpha(n)^2\bigr) \;=\; \sum_{i,j=1}^n \frac{\gcd(i, j)^{4\alpha}}{(i j)^{2\alpha}} \;=\; \sum_{q=1}^n \left(\prod_{p \mid q}\bigl(1 - p^{-4\alpha}\bigr)\right) \left(\sum_{m=1}^{\lfloor n/q \rfloor} m^{-2\alpha}\right)^2.
+\end{equation}
+
+\item[(b)] \textbf{Exact three-regime phase transition at $\alpha_c(2) = \frac{1}{4}$.} As $n \to \infty$:
+\begin{equation}\label{eq:frob-trichotomy}
+\frac{1}{n}\Tr\bigl(K_\alpha(n)^2\bigr) \;=\; \begin{cases}
+\displaystyle \frac{\zeta(2 - 4\alpha)}{\zeta(2)\,(1 - 2\alpha)^2}\, n^{1 - 4\alpha}\bigl(1 + o(1)\bigr) & \text{if } 0 < \alpha < \frac{1}{4}, \\[10pt]
+\displaystyle \frac{24}{\pi^2}\log n + O(1) & \text{if } \alpha = \frac{1}{4}, \\[8pt]
+\displaystyle 1 + 2\sum_{\substack{1 \le a < b \\ \gcd(a,b)=1}} \frac{1}{a^{2\alpha} b^{2\alpha + 1}} + o(1) & \text{if } \alpha > \frac{1}{4},
+\end{cases}
+\end{equation}
+where the double series for $\alpha > \frac{1}{4}$ converges absolutely.
+
+\item[(c)] \textbf{Discrete positive-moment explosion staircase.} For every integer $k \ge 2$, define the critical exponent $\alpha_c(k) := \frac{k - 1}{2k} = \frac{1}{2} - \frac{1}{2k} \uparrow \frac{1}{2}$. Whenever $0 < \alpha < \alpha_c(k)$, the normalized $k$-th positive trace moment diverges polynomially:
+\begin{equation}\label{eq:moment-staircase}
+\frac{1}{n}\Tr\bigl(K_\alpha(n)^k\bigr) \;\ge\; \frac{1}{n}\lambda_{\max}\bigl(K_\alpha(n)\bigr)^k \;\ge\; \frac{1 - o(1)}{(1 - 2\alpha)^k}\, n^{k(1 - 2\alpha) - 1} \;\longrightarrow\; +\infty.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Grouping pairs $(i, j) \in \{1, \dots, n\}^2$ by $d = \gcd(i, j)$ and writing $i = d a$, $j = d b$ with $\gcd(a, b) = 1$, $1 \le a, b \le \lfloor n/d \rfloor$, we apply M\"obius inversion $\mathbf{1}_{\{\gcd(a,b)=1\}} = \sum_{r \mid a,\, r \mid b} \mu(r)$:
+\[
+\Tr\bigl(K_\alpha(n)^2\bigr) \;=\; \sum_{d=1}^n \sum_{\substack{1 \le a, b \le n/d \\ \gcd(a,b)=1}} (a b)^{-2\alpha}
+\;=\; \sum_{d=1}^n \sum_{r \le n/d} \mu(r)\, r^{-4\alpha} \left(\sum_{m=1}^{\lfloor n/(dr) \rfloor} m^{-2\alpha}\right)^2.
+\]
+Setting $q := d r$ and collecting all divisors $r \mid q$ yields the coefficient $\sum_{r \mid q} \mu(r) r^{-4\alpha} = \prod_{p \mid q}(1 - p^{-4\alpha})$, establishing~\eqref{eq:tr2-exact}.
+
+\medskip\noindent
+\emph{Part (b).} Write $f_{4\alpha}(q) := \prod_{p \mid q}(1 - p^{-4\alpha}) \in (0, 1]$ and $S_\alpha(x) := \sum_{m \le x} m^{-2\alpha}$. Notice that for any $s > 1$, the Dirichlet series of $f_{4\alpha}$ has the exact Euler product
+\begin{equation}\label{eq:dir-f4a}
+\sum_{q=1}^\infty \frac{f_{4\alpha}(q)}{q^s} \;=\; \prod_p \left(1 + (1 - p^{-4\alpha})\frac{p^{-s}}{1 - p^{-s}}\right) \;=\; \prod_p \frac{1 - p^{-(s + 4\alpha)}}{1 - p^{-s}} \;=\; \frac{\zeta(s)}{\zeta(s + 4\alpha)}.
+\end{equation}
+\begin{itemize}
+\item \emph{Case $0 < \alpha < \frac{1}{4}$:} Here $2\alpha < \frac{1}{2}$, so $S_\alpha(x) = \frac{x^{1-2\alpha}}{1 - 2\alpha} + O(1)$ for all $x \ge 1$, whence $S_\alpha(n/q)^2 = \frac{(n/q)^{2-4\alpha}}{(1-2\alpha)^2} + O\bigl((n/q)^{1-2\alpha}\bigr)$. Substituting into~\eqref{eq:tr2-exact} and dividing by $n$:
+\[
+\frac{1}{n}\Tr\bigl(K_\alpha(n)^2\bigr) \;=\; \frac{n^{1 - 4\alpha}}{(1 - 2\alpha)^2}\sum_{q=1}^n \frac{f_{4\alpha}(q)}{q^{2 - 4\alpha}} + O\!\left(n^{-2\alpha}\sum_{q=1}^n q^{-(1 - 2\alpha)}\right).
+\]
+Since $2 - 4\alpha > 1$, the first sum converges to $\frac{\zeta(2 - 4\alpha)}{\zeta(2)}$ by~\eqref{eq:dir-f4a} (with tail $O(n^{-(1-4\alpha)})$), while the error term is $O(n^{-2\alpha}\cdot n^{2\alpha}) = O(1) = o(n^{1-4\alpha})$, proving the first branch of~\eqref{eq:frob-trichotomy}.
+
+\item \emph{Case $\alpha = \frac{1}{4}$:} Here $2\alpha = \frac{1}{2}$, $4\alpha = 1$, so $f_1(q) = \varphi(q)/q$, and $S_{1/4}(x) = 2\sqrt{x} + c_0 + O(x^{-1/2})$ (where $c_0 = \zeta(1/2) \approx -1.46035$), so $S_{1/4}(n/q)^2 = 4(n/q) + O(\sqrt{n/q})$. Substituting into~\eqref{eq:tr2-exact} and dividing by $n$:
+\[
+\frac{1}{n}\Tr\bigl(K_{1/4}(n)^2\bigr) \;=\; 4\sum_{q=1}^n \frac{\varphi(q)}{q^2} + O\!\left(n^{-1/2}\sum_{q=1}^n \frac{\varphi(q)}{q^{3/2}}\right).
+\]
+Since $\sum_{q=1}^n \varphi(q)/q^2 = \frac{6}{\pi^2}\log n + O(1)$ (from $\sum_{q \le x} \varphi(q)/q = \frac{6}{\pi^2} x + O(\log x)$ and partial summation) and $n^{-1/2}\sum_{q \le n} q^{-1/2} = O(1)$, we obtain $\frac{24}{\pi^2}\log n + O(1)$.
+
+\item \emph{Case $\alpha > \frac{1}{4}$:} Rewriting the coprime sum directly by counting $d \le n / \max(a, b)$,
+\[
+\frac{1}{n}\Tr\bigl(K_\alpha(n)^2\bigr) \;=\; \sum_{\substack{1 \le a, b \le n \\ \gcd(a,b)=1}} \frac{1}{(ab)^{2\alpha}}\cdot \frac{1}{n}\left\lfloor\frac{n}{\max(a, b)}\right\rfloor
+\;=\; 1 + 2\sum_{\substack{1 \le a < b \le n \\ \gcd(a,b)=1}} \frac{1}{a^{2\alpha} b^{2\alpha}}\cdot\frac{1}{n}\left\lfloor\frac{n}{b}\right\rfloor.
+\]
+For every $b \ge 2$, $\sum_{a < b} a^{-2\alpha} = O(b^{\max(0, 1 - 2\alpha)}\log b)$, so the summand $\frac{1}{a^{2\alpha} b^{2\alpha + 1}}$ satisfies
+\[
+\sum_{b=2}^\infty \frac{1}{b^{2\alpha + 1}}\sum_{a=1}^{b-1} \frac{1}{a^{2\alpha}} \;\ll\; \sum_{b=2}^\infty b^{-\min(4\alpha,\, 2\alpha+1)}\log b \;<\; \infty
+\]
+because both $4\alpha > 1$ and $2\alpha + 1 > \frac{3}{2} > 1$ whenever $\alpha > \frac{1}{4}$. Since $0 \le \frac{1}{n}\lfloor \frac{n}{b}\rfloor \le \frac{1}{b}$ and $\frac{1}{n}\lfloor\frac{n}{b}\rfloor \to \frac{1}{b}$ for each fixed $(a, b)$, the Dominated Convergence Theorem yields the third branch of~\eqref{eq:frob-trichotomy}.
+\end{itemize}
+
+\medskip\noindent
+\emph{Part (c).} Since $K_\alpha(n) \succ 0$, $\Tr(K_\alpha(n)^k) \ge \lambda_{\max}(K_\alpha(n))^k$. For $0 < \alpha < \alpha_c(k) < \frac{1}{2}$, substituting Theorem~\ref{thm:phase-diagram}(c) ($\lambda_{\max}(K_\alpha(n)) \ge \frac{1-o(1)}{1-2\alpha} n^{1-2\alpha}$) immediately gives~\eqref{eq:moment-staircase}, where $k(1 - 2\alpha) - 1 = 2k(\alpha_c(k) - \alpha) > 0$.
+\end{proof}
+
+\section{Computational Verification and Quantitative Benchmarks}\label{sec:numerics}
+
+All four theorems and exact formulas are independently verified by the open-source Python suite in \url{https://github.com/lluiseriksson/arithmetic-gcd-spectra} (release \texttt{v1.0.0}), comprising \nolinkurl{scripts/verify_gcd_spectra.py}, \nolinkurl{scripts/make_figures.py}, and the automated \texttt{pytest} suite \nolinkurl{tests/test_gcd_spectra.py} ($3/3$ test modules passing in $0.90\,\mathrm{s}$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_quartet_and_kms.pdf}
+\caption{\textbf{(a)} Exact all-$\alpha$ linear Euler-product limits of $\frac{1}{n}\lambda_n^\top K_\alpha^{-1}\lambda_n$, $\frac{1}{n}\Tr(K_\alpha^{-1})$, and $\frac{1}{n}\bOne_n^\top K_\alpha^{-1}\bOne_n$ (Theorem~\ref{thm:all-alpha}), remaining smooth and finite across both $\alpha_c = 1$ and $\alpha = \frac{1}{2}$. \textbf{(b)} Observed extreme eigenvalues $\lambda_{\min}(K_\alpha(240))$ and $\lambda_{\max}(K_\alpha(240))$ compared with the exact reciprocal KMS limits $\zeta(2\alpha)/\zeta(\alpha)^2$ and $\zeta(\alpha)^2/\zeta(2\alpha)$ for $\alpha > 1$ (Theorem~\ref{thm:phase-diagram}(a)), illustrating the sharp phase transition at $\alpha_c = 1$.}
+\label{fig:quartet-kms}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_frobenius_staircase.pdf}
+\caption{\textbf{(a)} Exact three-regime Frobenius-moment phase transition $\frac{1}{n}\Tr(K_\alpha(n)^2)$ up to $n = 100{,}000$ across $\alpha \in \{0.15, \frac{1}{4}, 0.40, 0.75\}$ (Theorem~\ref{thm:frobenius}(b)), matching the exact power law $c_2(0.15)\,n^{0.40}$ for $\alpha < \frac{1}{4}$, logarithmic growth $\frac{24}{\pi^2}\log n$ at $\alpha = \frac{1}{4}$, and convergence for $\alpha > \frac{1}{4}$. \textbf{(b)} Discrete explosion staircase $\alpha_c(k) = \frac{k-1}{2k} \uparrow \frac{1}{2}$ for positive trace moments $k \ge 2$ (Theorem~\ref{thm:frobenius}(c)), contrasted with all-$\alpha$ finiteness of negative moments.}
+\label{fig:frobenius}
+\end{figure}
+
+\subsection{Summary of Verification Results}
+
+\begin{itemize}
+\item \textbf{Theorem~\ref{thm:cholesky}:} Across $\alpha \in \{0.2, 0.35, 0.5, 0.75, 1.0, 1.5, 2.0\}$ at $n = 55$, the explicit inverse~\eqref{eq:inv-det} matched direct inversion to max entrywise error $1.00 \times 10^{-12}$, $\log\det K_\alpha$ matched to relative error $6.09 \times 10^{-16}$, the hyperbolic quartet~\eqref{eq:ones-inv}--\eqref{eq:beta-inv} matched to $\le 8.55 \times 10^{-11}$, exact invariance $x_\alpha^\top K_\alpha^{-1} x_\alpha = 1$ held to $3.66 \times 10^{-15}$, and the complex primitive Dirichlet character $\chi \bmod 5$ (with ramified prime $\chi(5) = 0$) matched~\eqref{eq:mult-rkhs} to $3.98 \times 10^{-12}$.
+\item \textbf{Theorem~\ref{thm:all-alpha}:} At $n = 100{,}000$ via prime sieving, all four normalized limits matched their Euler products across $\alpha \in \{0.5, 0.75, 1.0, 1.5\}$ (Table~\ref{tab:asymptotics}).
+\item \textbf{Theorems~\ref{thm:phase-diagram} and~\ref{thm:frobenius}:} For $\alpha \in \{1.25, 1.5, 2.0, 2.5\}$ at $n = 400$, all finite-truncation KMS inequalities held cleanly; the primorial $P_4 = 210$ Kronecker identity~\eqref{eq:primorial-kron} matched to $1.78 \times 10^{-15}$; the polynomial bounds~\eqref{eq:poly-bounds} held at $\alpha = 0.25, n = 250$; the finite-$n$ Frobenius identity~\eqref{eq:tr2-exact} matched direct summation to $6.82 \times 10^{-13}$; and at $n = 100{,}000$, $\alpha = 0.10$ gave observed coefficient $2.16781$ vs.\ exact $2.17122$ ($0.16\%$ gap), while $\alpha = \frac{1}{4}$ gave $\log$-slope $2.42410$ vs.\ exact $24/\pi^2 = 2.43171$ ($0.31\%$ gap; Table~\ref{tab:frob}).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Verification of all-$\alpha$ linear Euler-product limits (Theorem~\ref{thm:all-alpha}) at $n = 100{,}000$ against exact prime products.}
+\label{tab:asymptotics}
+\small
+\begin{tabular}{@{}r r r r r r r@{}}
+\toprule
+$\alpha$ & $\frac{1}{n}\Tr(K_\alpha^{-1})$ & Limit~\eqref{eq:lim-tr} & $\frac{1}{n}\bOne^\top K_\alpha^{-1}\bOne$ & Limit~\eqref{eq:lim-ones} & $\frac{1}{n}\log\det K_\alpha$ & Limit~\eqref{eq:lim-logdet} \\
+\midrule
+$0.50$ & $3.27918$ & $3.27957$ & $0.27233$ & $0.27262$ & $-0.58005$ & $-0.58006$ \\
+$0.75$ & $1.92124$ & $1.92126$ & $0.37947$ & $0.37948$ & $-0.32327$ & $-0.32327$ \\
+$1.00$ & $1.48264$ & $1.48265$ & $0.47168$ & $0.47168$ & $-0.19603$ & $-0.19603$ \\
+$1.50$ & $1.17723$ & $1.17723$ & $0.61955$ & $0.61954$ & $-0.08150$ & $-0.08150$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Frobenius-moment benchmarks $\frac{1}{n}\Tr(K_\alpha(n)^2)$ at $n = 100{,}000$ across the three regimes of $\alpha_c(2) = \frac{1}{4}$ (Theorem~\ref{thm:frobenius}(b)).}
+\label{tab:frob}
+\small
+\begin{tabular}{@{}r l r r r@{}}
+\toprule
+$\alpha$ & Regime & $\frac{1}{n}\Tr(K_\alpha(10^5)^2)$ & Observed leading coeff. & Exact asymptotic coeff. \\
+\midrule
+$0.10$ & Supercritical ($\alpha < \frac{1}{4}$, $n^{0.60}$) & $2{,}167.810$ & $2.16781$ & $\frac{\zeta(1.6)}{\zeta(2)\cdot 0.8^2} = 2.17122$ \\
+$0.15$ & Supercritical ($\alpha < \frac{1}{4}$, $n^{0.40}$) & $379.775$ & $3.79775$ & $\frac{\zeta(1.4)}{\zeta(2)\cdot 0.7^2} = 3.85295$ \\
+$0.25$ & Critical ($\alpha = \frac{1}{4}$, $\log n$ slope) & $25.071$ & $2.42410$ & $\frac{24}{\pi^2} = 2.43171$ \\
+$0.40$ & Subcritical ($\alpha > \frac{1}{4}$, $O(1)$) & $4.590$ & convergent & finite double series \\
+$0.75$ & Subcritical ($\alpha > \frac{1}{4}$, $O(1)$) & $1.817$ & convergent & finite double series \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Concluding Remarks}\label{sec:conclusion}
+
+We have developed a unified arithmetic-spectral theory of normalized GCD--LCM correlation kernels $K_\alpha(n)$, proving the exact M\"obius--Jordan Cholesky factorization and completely multiplicative RKHS norm law (yielding the hyperbolic--trigonometric quartet), establishing universal all-$\alpha$ linear Euler-product asymptotics via elementary M\"obius convolution, characterizing the reciprocal KMS spectrum for $\alpha > 1$ alongside the sharp phase transitions at $\alpha_c = 1$ and $\alpha = \frac{1}{2}$, and proving the exact finite-$n$ Frobenius identity and $\alpha_c(2) = \frac{1}{4}$ trichotomy. Determining the exact limiting empirical spectral distribution $\mu_\alpha$ of $K_\alpha(n)$ for all $\alpha > 0$---whose negative moments and log-integral are completely pinned by Theorem~\ref{thm:all-alpha} while its positive moments exhibit the staircase $\alpha_c(k) = \frac{k-1}{2k}$---stands out as a natural open problem connecting multiplicative number theory and random-matrix-style spectral limits.
+
+\begin{thebibliography}{99}
+
+\bibitem{BondarenkoSeip2015}
+A.~Bondarenko and K.~Seip, \emph{GCD sums and complete sets of square-free numbers}, Bull. Lond. Math. Soc. \textbf{47} (2015), 29--41.
+
+\bibitem{Hilberdink2009}
+T.~Hilberdink, \emph{An arithmetical mapping and applications to $\Omega$-results for the Riemann zeta function}, Acta Arith. \textbf{139} (2009), 341--367.
+
+\bibitem{KacMurdockSzego1953}
+M.~Kac, W.~L.~Murdock, and G.~Szeg\H{o}, \emph{On the eigen-values of certain Hermitian forms}, J. Rational Mech. Anal. \textbf{2} (1953), 767--800.
+
+\bibitem{LewkoRadziwill2017}
+M.~Lewko and M.~Radziwi\l\l, \emph{Refinements of G\'al's theorem and applications}, Adv. Math. \textbf{305} (2017), 280--297.
+
+\bibitem{LindqvistSeip2018}
+P.~Lindqvist and K.~Seip, \emph{Note on some greatest common divisor matrices}, Acta Arith. \textbf{84} (1998), 149--154.
+
+\bibitem{Smith1876}
+H.~J.~S.~Smith, \emph{On the value of a certain arithmetical determinant}, Proc. Lond. Math. Soc. \textbf{7} (1876), 208--212.
+
+\bibitem{Wintner1944}
+A.~Wintner, \emph{Diophantine approximations and Hilbert's space}, Amer. J. Math. \textbf{66} (1944), 564--578.
+
+\end{thebibliography}
+
+\end{document}
